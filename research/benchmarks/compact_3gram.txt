@@ -1,0 +1,33 @@
+Mode: compact
+N-gram order: 3
+Memory budget: 35000
+RAM before training: 31.67 MB
+RAM after training: 32.24 MB
+Training RSS increase: 0.57 MB
+Training time: 0.738
+Initial entries: 34802
+
+--- A - Stories ---
+Accuracy: 28.43%
+Perplexity: 51.86
+OOV rate: 3.07%
+Memory entries: 33738
+RAM MB: 32.24
+Throughput: 9300.81 tokens/s
+
+--- B - Science ---
+Accuracy: 11.47%
+Perplexity: 347.35
+OOV rate: 7.94%
+Memory entries: 33341
+RAM MB: 32.24
+Throughput: 11198.84 tokens/s
+
+--- A - Return ---
+Accuracy: 33.13%
+Perplexity: 38.22
+OOV rate: 2.72%
+Memory entries: 33312
+RAM MB: 32.24
+Throughput: 13397.52 tokens/s
+Total evictions: 77060

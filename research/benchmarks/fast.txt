@@ -1,0 +1,38 @@
+MKN lower discounts: [0.7149156540019483, 1.2022775688078977, 1.5259185934892125]
+MKN upper discounts: [0.8091147938561034, 1.252778847071481, 1.3831618392763676]
+Mode: fast
+N-gram order: 3
+Memory budget: 90000
+RAM before training: 32.34 MB
+RAM after training: 34.25 MB
+Training RSS increase: 1.90 MB
+Training time: 0.409
+Initial entries: 85040
+
+--- A - Stories ---
+Accuracy: 31.32%
+Perplexity: 40.80
+OOV rate: 3.07%
+Memory entries: 88441
+RAM MB: 35.94
+Throughput: 6471.79 tokens/s
+Cache weight: 0.0
+
+--- B - Science ---
+Accuracy: 16.52%
+Perplexity: 236.61
+OOV rate: 7.94%
+Memory entries: 89280
+RAM MB: 36.14
+Throughput: 6214.61 tokens/s
+Cache weight: 0.0
+
+--- A - Return ---
+Accuracy: 36.08%
+Perplexity: 33.52
+OOV rate: 2.72%
+Memory entries: 87627
+RAM MB: 36.14
+Throughput: 7490.03 tokens/s
+Cache weight: 0.0
+Total evictions: 37346
