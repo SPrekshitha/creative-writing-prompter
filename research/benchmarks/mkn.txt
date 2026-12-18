@@ -1,0 +1,33 @@
+Mode: mkn
+N-gram order: 3
+Memory budget: Unlimited
+RAM before training: 32.33 MB
+RAM after training: 40.79 MB
+Training RSS increase: 8.46 MB
+Training time: 0.151
+Initial entries: 82220
+
+--- A - Stories ---
+Accuracy: 31.22%
+Perplexity: 40.02
+OOV rate: 3.07%
+Memory entries: 94299
+RAM MB: 42.2
+Throughput: 7259.75 tokens/s
+
+--- B - Science ---
+Accuracy: 16.50%
+Perplexity: 235.22
+OOV rate: 7.94%
+Memory entries: 125202
+RAM MB: 46.68
+Throughput: 7000.01 tokens/s
+
+--- A - Return ---
+Accuracy: 36.57%
+Perplexity: 27.33
+OOV rate: 2.72%
+Memory entries: 134717
+RAM MB: 47.67
+Throughput: 6049.32 tokens/s
+Total evictions: 0

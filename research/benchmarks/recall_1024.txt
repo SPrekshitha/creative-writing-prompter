@@ -1,0 +1,36 @@
+Model: recall
+Noise: 0.2
+Seed: 42
+Topics: 1024
+Memory budget: 16000
+
+--- A - Original ---
+Clean association accuracy: 100.00%
+Observed association accuracy: 100.00%
+Early clean accuracy: 100.00%
+Late clean accuracy: 100.00%
+Perplexity: 8.74
+Memory entries: 12707
+RAM: 23.86 MB
+Throughput: 5349.58 tokens/s
+
+--- B - Changed ---
+Clean association accuracy: 53.84%
+Observed association accuracy: 43.00%
+Early clean accuracy: 0.00%
+Late clean accuracy: 95.70%
+Perplexity: 11.59
+Memory entries: 14676
+RAM: 25.76 MB
+Throughput: 6034.98 tokens/s
+Memory switch: 0 | Switches: 1
+
+--- A - Return ---
+Clean association accuracy: 99.89%
+Observed association accuracy: 79.25%
+Early clean accuracy: 97.27%
+Late clean accuracy: 100.00%
+Perplexity: 7.72
+Memory entries: 14828
+RAM: 26.70 MB
+Throughput: 7151.31 tokens/s

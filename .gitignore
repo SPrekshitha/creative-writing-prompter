@@ -10,3 +10,12 @@ __pycache__/
 # Local data
 data/
 *.db
+
+# ANM research artifacts
+.venv/
+__pycache__/
+*.pyc
+/research/data/
+/research/results/
+/research/sample.txt
+/research/*.bak

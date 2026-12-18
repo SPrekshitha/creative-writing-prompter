@@ -278,3 +278,11 @@ Sontam Prekshitha
 GitHub Repository:
 
 https://github.com/SPrekshitha/creative-writing-prompter
+
+## Experimental Research
+
+[ANM — Adaptive N-gram Memory](research/README.md)
+
+An experimental extension investigating continuous online
+learning, CPU-efficient statistical language modeling,
+and DIGM-based dynamic memory management.

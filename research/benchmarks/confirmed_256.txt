@@ -1,0 +1,35 @@
+Model: confirmed
+Noise: 0.2
+Seed: 42
+Topics: 256
+Memory budget: 4000
+
+--- A - Original ---
+Clean association accuracy: 100.00%
+Observed association accuracy: 100.00%
+Early clean accuracy: 100.00%
+Late clean accuracy: 100.00%
+Perplexity: 6.31
+Memory entries: 3176
+RAM: 18.30 MB
+Throughput: 12038.29 tokens/s
+
+--- B - Changed ---
+Clean association accuracy: 53.19%
+Observed association accuracy: 41.47%
+Early clean accuracy: 0.00%
+Late clean accuracy: 93.75%
+Perplexity: 7.40
+Memory entries: 3528
+RAM: 18.77 MB
+Throughput: 11342.03 tokens/s
+
+--- A - Return ---
+Clean association accuracy: 56.18%
+Observed association accuracy: 45.05%
+Early clean accuracy: 4.69%
+Late clean accuracy: 94.53%
+Perplexity: 6.80
+Memory entries: 3198
+RAM: 18.99 MB
+Throughput: 13145.25 tokens/s
