@@ -48,7 +48,7 @@ def main(argv=None):
         help="Random seed for reproducible generation."
     )
 
-    sub.add_parser(
+    interactive_parser = sub.add_parser(
         "interactive",
         help="Start interactive next-word suggestions."
     )
@@ -58,7 +58,32 @@ def main(argv=None):
         help="Evaluate the model against a unigram baseline."
     )
 
+    from app.anm import add_anm_options
+    add_anm_options(generate_parser)
+    add_anm_options(interactive_parser)
+
     args = parser.parse_args(argv)
+
+    if args.command in ("generate", "interactive"):
+        if args.model == "anm":
+            from app.anm import open_model, interactive
+            try:
+                model = open_model(args)
+                if args.command == "generate":
+                    result = model.generate(args.prompt, args.length, args.seed)
+                    print("\nGenerated story:")
+                    print(result)
+                    if args.learn:
+                        model.learn(args.prompt)
+                    if args.state:
+                        model.save(args.state)
+                else:
+                    interactive(model, args)
+            except (ValueError, OSError, KeyError, TypeError) as exc:
+                parser.error(str(exc))
+            return
+        if (args.memory_budget is not None or args.corpus or args.state or args.learn):
+            parser.error("ANM options require --model anm.")
 
     if args.command == "hello":
         print("Creative Writing Prompter is ready!")

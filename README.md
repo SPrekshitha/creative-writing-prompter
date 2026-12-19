@@ -279,10 +279,132 @@ GitHub Repository:
 
 https://github.com/SPrekshitha/creative-writing-prompter
 
-## Experimental Research
+---
 
-[ANM — Adaptive N-gram Memory](research/README.md)
+## ANM — Adaptive N-gram Memory
 
-An experimental extension investigating continuous online
-learning, CPU-efficient statistical language modeling,
-and DIGM-based dynamic memory management.
+![Version](https://img.shields.io/badge/ANM-v0.2.0-blue)
+![CPU](https://img.shields.io/badge/Execution-CPU--Native-green)
+![Learning](https://img.shields.io/badge/Learning-Continuous-purple)
+![Status](https://img.shields.io/badge/Status-Experimental-orange)
+
+ANM extends Creative Writing Prompter with an adaptive language
+model that learns continuously, preserves memory across sessions,
+and manages statistical memory using DIGM.
+
+### Architecture
+
+```mermaid
+flowchart TD
+    A[User Writing Prompt] --> B[Model Router]
+    B --> C[Original N-gram]
+    B --> D[ANM Engine]
+    D --> E[Modified Kneser-Ney]
+    D --> F[Adaptive Cache]
+    E --> G[Next-word Prediction]
+    F --> G
+    C --> G
+    G --> H[Story Generation]
+    A -->|Opt-in Learning| I[Compact Statistical Memory]
+    I --> J[DIGM CPU Controller]
+    J --> D
+    J --> K[Persistent JSON Checkpoint]
+    K -->|Restore| I
+```
+
+### Research Features
+
+| Capability | Status |
+|---|---|
+| Continuous online learning | Implemented |
+| DIGM-based memory eviction | Implemented |
+| Compact memory representation | Implemented |
+| Modified Kneser-Ney smoothing | Implemented |
+| Adaptive cache interpolation | Implemented |
+| Application integration | Implemented |
+| Persistent learning | Implemented |
+| Associative recall | Experimental research |
+
+### Preliminary Benchmark Highlights — v0.1.0
+
+| Metric | MKN + Cache | Adaptive ANM |
+|---|---:|---:|
+| Final process RSS | 46.99 MB | **35.52 MB** |
+| Return-phase throughput | 3,722 tok/s | **4,903 tok/s** |
+| Science perplexity | 194.20 | 194.49 |
+| Return perplexity | 28.58 | 32.40 |
+
+The adaptive model achieved 24.4% lower final process RSS
+and 31.7% higher return-phase throughput, with a trade-off
+in return-phase perplexity.
+
+### Continuous Learning Demonstration — v0.2.0
+
+After learning repeated user-supplied sentences and restarting
+the application:
+
+**Input:** The silver dragon guards the ancient
+
+| Predicted word | Probability |
+|---|---:|
+| castle | **74.68%** |
+| the | 3.01% |
+| a | 2.07% |
+| he | 1.04% |
+| forest | 0.57% |
+
+This demonstrates persistent statistical learning on a small
+interactive example, not general language understanding.
+
+### Quick Start
+
+Follow the [research installation guide](research/README.md)
+to configure the pinned DIGM dependency.
+
+Run the adaptive engine:
+
+```bash
+python -m app.cli interactive --model anm
+```
+
+Enable continuous learning and persistent memory:
+
+```bash
+python -m app.cli interactive \
+  --model anm \
+  --learn \
+  --state data/anm.json
+```
+
+The original application remains available without ANM options.
+
+### Validation
+
+- Seven integration tests passed on two separate CPU environments.
+- Original CLI behavior preserved in regression checks.
+- A 9,600-token stress test finished with 1,956 logical entries
+  under a 2,048-entry budget.
+- Checkpoint restoration preserved tested predictions.
+
+### Research Roadmap
+
+- [x] v0.1.0 — Research engine and benchmarking
+- [x] v0.2.0 — Application integration and persistent learning
+- [ ] v0.3.0 — Generation quality and context-aware recall
+- [ ] v0.4.0 — Larger-scale evaluation and CPU optimization
+
+### Research Resources
+
+- [ANM Architecture and Documentation](research/README.md)
+- [Experimental Results](research/RESULTS.md)
+- [Benchmark Logs](research/benchmarks/)
+- [DIGM Repository](https://github.com/bhupalamjathin-svg/DIGM)
+
+### Contributors
+
+- **Sontam Prekshitha** — Original Creative Writing Prompter
+- **Bhupalam Sai Jathin** — ANM research extension and DIGM integration
+
+ANM is an experimental research prototype. Its benchmarks
+require further independent validation. Memory budgets constrain
+logical entries rather than strict process RAM usage.

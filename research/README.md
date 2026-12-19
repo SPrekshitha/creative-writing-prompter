@@ -1,6 +1,6 @@
 # ANM — Adaptive N-gram Memory
 
-**Version: 0.1.0 (Experimental Research Prototype)**
+**Version: 0.2.0 (Experimental Research Prototype)**
 
 ANM is a CPU-native, continuously learning language modeling
 system that integrates statistical language modeling with
@@ -116,3 +116,48 @@ rather than enforcing a strict byte-level RAM limit.
 
 Reported results are exploratory and require independent
 replication, stronger baseline validation and held-out evaluation.
+
+## Experimental Application Integration (v0.2.0 preview)
+
+The original n-gram CLI remains the default. After installing the
+research dependencies and checking out the pinned sibling DIGM repository,
+opt in to the adaptive engine:
+
+```bash
+python -m app.cli generate --model anm --prompt "once upon" --length 20 --seed 42
+python -m app.cli interactive --model anm --memory-budget 90000
+```
+
+To learn from your own text and reload the statistical state across sessions:
+
+```bash
+python -m app.cli interactive --model anm --learn --state data/anm.json
+python -m app.cli interactive --model anm --learn --state data/anm.json
+```
+
+Use a new state path to initialize with an optional larger text corpus
+(one independent sequence per non-empty line):
+
+```bash
+python -m app.cli generate --model anm --corpus research/data/tinystories.txt \
+  --state data/story-anm.json --prompt "once upon" --length 20 --seed 42
+```
+
+Learning is opt-in; the model observes only text supplied by the user,
+not its own generated continuation. JSON checkpoints retain statistical
+counts and recent cache state without executable pickle files. They contain
+learned word sequences, so keep them private. Existing state retains its
+original entry budget. The adapter reserves a bounded vocabulary for new
+words; beyond that capacity, unseen words map to an unknown token.
+Generation normalizes probabilities over named words and scans the active
+vocabulary, so benchmark prediction throughput does not directly describe
+generation throughput. The built-in three stories are useful for smoke
+testing only, not quality evaluation.
+
+The minimum entry budget is 2048. The entry cap is not a strict RAM or
+checkpoint-file-size limit. The research benchmark engine is unchanged.
+
+Run the optional CPU integration tests with the pinned sibling DIGM:
+```bash
+python -m unittest discover -s research/tests -p test_anm.py -v
+```
